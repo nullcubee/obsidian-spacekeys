@@ -313,10 +313,6 @@ export default class SpacekeysPlugin extends Plugin {
 		if (!filename)
 			throw new UserError('Keymap file not set in plugin settings');
 
-		// Check file exists
-		const file = this.app.vault.getFileByPath(filename);
-		if (file === null)
-			throw new UserError('File not found');
 
 		// Get or guess format (Markdown or YAML)
 		const format = guessKeymapFileFormat(filename, this.settings.keymapFile.format);
@@ -327,7 +323,7 @@ export default class SpacekeysPlugin extends Plugin {
 
 		// Read file contents
 		try {
-			contents = await this.app.vault.cachedRead(file);
+			contents = await this.app.vault.adapter.read(filename);
 		} catch (e) {
 			console.error(e);
 			throw new UserError('Unable to read file', {context: e});
